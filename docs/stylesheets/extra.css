@@ -61,6 +61,10 @@
   margin: 0.2rem 0.2rem 0.2rem 0;
 }
 
+[data-md-color-scheme="slate"] .md-header__button.md-logo img {
+  filter: invert(1);
+}
+
 .md-header__title {
   color: var(--md-header-fg-color);
 }
