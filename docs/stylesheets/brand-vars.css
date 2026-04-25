@@ -1,1 +1,53 @@
-../../brand-assets/css/brand-vars.css
+:root {
+  /* Brand Name */
+  --brand-name-full: "UK Centre for Ecology & Hydrology";
+  --brand-name-short: "UKCEH";
+  --brand-link-home: https://www.ceh.ac.uk/;
+  --brand-link-github: https://github.com/NERC-CEH;
+
+  /* Primary Palette */
+  --brand-black: #000000;
+  --brand-white: #FFFFFF;
+  --brand-air: #D6EAE6;
+  --brand-water: #477Ae2;
+  --brand-land: #90A968;
+  --brand-earth: #D7B7AA;
+  --brand-data: #DBFE52;
+
+  /* Tints (75%, 50%, 25% transparency) */
+  --brand-air-75: #BFD6EAE6;
+  --brand-water-75: #BF477Ae2;
+  --brand-land-75: #BF90A968;
+  --brand-earth-75: #BFD7B7AA;
+  --brand-data-75: #BFDBFE52;
+  --brand-air-50: #80D6EAE6;
+  --brand-water-50: #80477Ae2;
+  --brand-land-50: #8090A968;
+  --brand-earth-50: #80D7B7AA;
+  --brand-data-50: #80DBFE52;
+  --brand-air-25: #40D6EAE6;
+  --brand-water-25: #40477Ae2;
+  --brand-land-25: #4090A968;
+  --brand-earth-25: #40D7B7AA;
+  --brand-data-25: #40DBFE52;
+
+  /* Code block backgrounds */
+  --brand-charcoal: #333333;
+  --brand-light-grey: #eaefec;
+
+  /* Text colour */
+  --brand-foreground-light: #000000;
+  --brand-foreground-dark: #FFFFFF;
+
+  /* Background colour */
+  --brand-background-light: #FFFFFF;
+  --brand-background-dark: #000000;
+
+  /* Hyperlinks and active states */
+  --brand-primary-light: #90A968;
+  --brand-primary-dark: #DBFE52;
+
+  /* Block quotes and figure captions */
+  --brand-secondary-light: #000000;
+  --brand-secondary-dark: #FFFFFF;
+}
