@@ -7,6 +7,7 @@
 # ============================================================================
 
 [project]
+use_directory_urls = false
 
 # The site_name is shown in the page header and the browser window title
 #
@@ -36,8 +37,14 @@ repo_url = "https://github.com/nerc-ceh/brand-demo-zensical"
 # fragment.
 #
 # Read more: https://zensical.org/docs/setup/basics/#copyright
+#copyright = """
+#Copyright &copy; 2026 
+#<a href="https://www.ceh.ac.uk" target="_blank" rel="noopener">
+#  <img src="assets/logo.svg" alt="UKCEH" style="height: 20px; vertical-align: middle; margin-left: 1rem;">
+#</a>
+#"""
 copyright = """
-Copyright &copy; 2026 The authors
+Copyright &copy; 2026 UK Centre for Ecology & Hydrology
 """
 
 # Zensical supports both implicit navigation and explicitly defined navigation.
@@ -258,7 +265,7 @@ features = [
 # option in the "theme" subsection. The logo must be a relative path to a file
 # in your "docs_dir", e.g., to use `docs/assets/logo.png` you would set:
 # ----------------------------------------------------------------------------
-logo = "assets/logo.svg"
+#logo = "assets/logo.svg"
 
 # ----------------------------------------------------------------------------
 # If you don't have a dedicated project logo, you can use a built-in icon from
@@ -270,7 +277,7 @@ logo = "assets/logo.svg"
 # - https://github.com/zensical/ui/tree/master/dist/.icons
 # ----------------------------------------------------------------------------
 [project.theme.icon]
-#logo = "lucide/smile"
+logo = "ukceh/ukceh"
 repo = "fontawesome/brands/git-alt"
 
 # ----------------------------------------------------------------------------
@@ -294,20 +301,47 @@ repo = "fontawesome/brands/git-alt"
 # ----------------------------------------------------------------------------
 [[project.theme.palette]]
 scheme = "default"
-toggle.icon = "lucide/sun"
+toggle.icon = "lucide/moon"
 toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
 scheme = "slate"
-toggle.icon = "lucide/moon"
+toggle.icon = "lucide/sun"
 toggle.name = "Switch to light mode"
 
 # ----------------------------------------------------------------------------
 # The "extra" section contains miscellaneous settings.
 # ----------------------------------------------------------------------------
-#[[project.extra.social]]
-#icon = "fontawesome/brands/github"
-#link = "https://github.com/nerc-ceh/brand-demo-zensical"
+[project.extra]
+generator = false
+
+[[project.extra.social]]
+icon = "ukceh/ukceh"
+link = "http://www.ceh.ac.uk"
+name = "UKCEH website"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/linkedin"
+link = "https://www.linkedin.com/company/uk-centre-for-ecology-hydrology/"
+name = "LinkedIn"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/bluesky"
+link = "https://bsky.app/profile/ukceh.bsky.social"
+name = "Bluesky"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/youtube"
+link = "https://www.youtube.com/UKCentreforEcologyHydrology"
+name = "YouTube"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/nerc-ceh"
+name = "GitHub"
+
+[project.plugins.offline]
+enabled = true
 
 # ----------------------------------------------------------------------------
 # In this section you can configure the Markdown extensions that are used when
@@ -333,6 +367,7 @@ generic = true
 [project.markdown_extensions.pymdownx.emoji]
 emoji_generator = "zensical.extensions.emoji.to_svg"
 emoji_index = "zensical.extensions.emoji.twemoji"
+options.custom_icons = ["overrides/.icons"]
 [project.markdown_extensions.pymdownx.highlight]
 anchor_linenums = true
 line_spans = "__span"
