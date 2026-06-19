@@ -1,78 +1,80 @@
+/* ===========================================================================
+ * UKCEH brand bridge for Zensical / Material.
+ *
+ * This is the ONLY hand-written stylesheet in this repo. It maps the brand
+ * tokens published in brand.css (--brand-*) onto Zensical's own theme
+ * variables (--md-*). brand.css is fetched from brand-kit and never edited;
+ * all Zensical-specific styling logic lives here.
+ *
+ * brand.css must be loaded BEFORE this file (see extra_css order in
+ * zensical.toml).
+ * ======================================================================== */
+
+/* --- Fonts (scheme-independent) ------------------------------------------ */
 :root {
-  --md-primary-fg-color: var(--brand-water);
-  --md-primary-fg-color--light: var(--brand-air-50);
-  --md-primary-fg-color--dark: var(--brand-black);
+  /* brand.css loads Arimo/Cousine via Bunny; point Material's font stacks at
+     the brand stacks (which already include Arial/Courier fallbacks). */
+  --md-text-font-family: var(--brand-font-base);
+  --md-code-font-family: var(--brand-font-monospace);
+}
 
-  --md-accent-fg-color: var(--brand-water);
-  --md-accent-fg-color--light: var(--brand-data-50);
-  --md-accent-fg-color--dark: var(--brand-land);
+/* --- Colours (scheme-aware via the semantic brand tokens) ---------------- *
+ * These are declared on [data-md-color-scheme] (the attribute Material sets
+ * on <body>) rather than :root. That matters: brand.css overrides the
+ * semantic --brand-* tokens for dark mode on [data-md-color-scheme="slate"],
+ * i.e. at the body. var() resolves against the element where the declaration
+ * lives, so declaring the --md-* mappings at the same level lets them pick up
+ * the dark brand values automatically. A plain :root mapping would stay stuck
+ * on the light values in dark mode. */
+[data-md-color-scheme] {
+  /* Interactive accent = brand primary (water/blue in light, data/green in
+     dark) — both legible against their respective page backgrounds. */
+  --md-primary-fg-color: var(--brand-primary);
+  --md-primary-fg-color--light: var(--brand-primary);
+  --md-primary-fg-color--dark: var(--brand-primary);
+  --md-accent-fg-color: var(--brand-primary);
 
-  --md-link-color: var(--brand-water);
-  --md-link-hover-color: var(--brand-black);
+  /* Links */
+  --md-typeset-a-color: var(--brand-primary);
 
-  --md-footer-fg-color: var(--brand-black);
-  --md-footer-fg-color--light: var(--brand-black);
-  --md-footer-bg-color: var(--brand-air);
-  --md-footer-bg-image: linear-gradient(to right, var(--brand-air), var(--brand-air));
+  /* Code blocks / inline code */
+  --md-code-fg-color: var(--brand-code-color);
+  --md-code-bg-color: var(--brand-code-background);
 
+  /* Header + footer foreground follow the page text colour (black/white). */
+  --md-header-fg-color: var(--brand-foreground);
+  --md-footer-fg-color: var(--brand-foreground);
+  --md-footer-fg-color--light: var(--brand-foreground);
+}
+
+/* Header/footer *background* uses a palette colour that differs by scheme and
+ * has no single semantic token (pale air-green in light, charcoal in dark),
+ * so set it per-scheme explicitly rather than via a --brand-* role. */
+[data-md-color-scheme="default"] {
   --md-header-bg-color: var(--brand-air);
-  --md-header-fg-color: var(--brand-foreground-light);
-
-  --md-code-bg-color: var(--brand-light-grey);
-
-  --md-typeset-a-color: var(--brand-water);
-
-  --md-version-code-color: var(--brand-charcoal);
+  --md-footer-bg-color: var(--brand-air);
 }
-
 [data-md-color-scheme="slate"] {
-  --md-primary-fg-color: var(--brand-data);
-  --md-primary-fg-color--light: var(--brand-data-50);
-  --md-primary-fg-color--dark: var(--brand-black);
-
-  --md-accent-fg-color: var(--brand-data);
-  --md-accent-fg-color--light: var(--brand-data-50);
-  --md-accent-fg-color--dark: var(--brand-data);
-
-  --md-link-color: var(--brand-data);
-  --md-link-hover-color: var(--brand-white);
-
-  --md-footer-fg-color: var(--brand-white);
-  --md-footer-fg-color--light: var(--brand-white);
-  --md-footer-bg-color: var(--brand-charcoal);
-  --md-footer-bg-image: linear-gradient(to right, var(--brand-charcoal), var(--brand-charcoal));
-
   --md-header-bg-color: var(--brand-charcoal);
-  --md-header-fg-color: var(--brand-foreground-dark);
-
-  --md-code-bg-color: var(--brand-charcoal);
-
-  --md-typeset-a-color: var(--brand-data);
-
-  --md-version-code-color: var(--brand-air);
+  --md-footer-bg-color: var(--brand-charcoal);
 }
 
+/* Material defaults the header background to the primary colour; override it
+ * to the branded chrome colour above. The header logo is an inlined custom
+ * icon (see zensical.toml [project.theme.icon]) using fill:currentColor, so
+ * it follows --md-header-fg-color and swaps light/dark for free — no JS, no
+ * second logo file. (An <img> logo would instead need `filter: invert(1)`
+ * under [data-md-color-scheme="slate"].) */
 .md-header {
   background-color: var(--md-header-bg-color);
   color: var(--md-header-fg-color);
 }
-
-.md-header__button.md-logo {
-  margin: 0.2rem 0.2rem 0.2rem 0;
-}
-
-[data-md-color-scheme="slate"] .md-header__button.md-logo img {
-  filter: invert(1);
-}
-
-[data-md-color-scheme="slate"] .md-footer-logo-link img {
-  filter: invert(1);
-}
-
 .md-header__title {
   color: var(--md-header-fg-color);
 }
 
-.md-nav__link[data-md-state="blur"] {
-  color: var(--md-header-fg-color);
+/* Footer meta bar (copyright/social) — match the branded chrome. */
+.md-footer-meta {
+  background-color: var(--md-footer-bg-color);
+  color: var(--md-footer-fg-color);
 }
