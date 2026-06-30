@@ -1,6 +1,6 @@
 brand_repo := "NERC-CEH/brand-kit"
 brand_ref  := "main"  # TODO: pin to a specific tag
-brand_raw  := "https://raw.githubusercontent.com/nerc-ceh/brand-kit" + brand_repo + "/" + brand_ref
+brand_raw := "https://raw.githubusercontent.com/" + brand_repo + "/" + brand_ref
 
 # List available recipes (default when you run `just` with no arguments).
 _:
