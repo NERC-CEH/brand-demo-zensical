@@ -6,7 +6,7 @@ icon: lucide/rocket
 
 ## From scratch
 
-The quickest way to get started from scratch is take this demo repository as a starter template.
+The quickest way to get started from scratch is to take this demo repository as a starter template.
 
 Prerequisites: [`just`](https://github.com/casey/just), [`uv`](https://docs.astral.sh/uv/) and `curl`.
 
@@ -18,14 +18,14 @@ Prerequisites: [`just`](https://github.com/casey/just), [`uv`](https://docs.astr
     git remote set-url origin <your repository URL>
     ```
 
-2. Fetch the brand files and preview the site in your browser
+2. Fetch the brand files and preview the site in your browser:
 
     ```sh
     just fetch   # brand.css, favicon and icons from brand-kit
     just serve   # live preview at http://localhost:8000
     ```
 
-3. Make it yours: see the [Zensical documentation](https://zensical.org/docs/get-started/)
+3. Make it yours: see the [Zensical documentation](https://zensical.org/docs/get-started/).
 
 4. Build the static site into `site/`:
 

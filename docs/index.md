@@ -7,9 +7,9 @@ icon: lucide/house
 This site shows the [:ukceh-icon: UKCEH](https://www.ceh.ac.uk/) brand applied to a [:simple-zensical: Zensical](https://zensical.org/) site.
 The brand spec itself (colours, fonts and logos) is fetched from [:simple-github: nerc-ceh/brand-kit](https://github.com/NERC-CEH/brand-kit).
 
-!!! warning "Not yet approved"
+!!! warning "Alpha: not yet approved"
 
-    brand-kit is an early proof of concept and has not been approved for use in UKCEH outputs.
+    Both brand-kit and this demo are early proofs of concept which have not yet been approved for use in official outputs.
 
 <div class="grid cards" markdown>
 
@@ -25,25 +25,30 @@ The brand spec itself (colours, fonts and logos) is fetched from [:simple-github
 
     ---
 
-    The palette and its tints, and how to choose which colour goes on which part of the site.
+    UKCEH's colour palette, and how to assign colours to elements on the page.
 
     [:lucide-arrow-right: Colours](colours.md)
-
--   :lucide-type:{ .lg .middle } **Typography**
-
-    ---
-
-    The brand fonts, and how headings, code, admonitions and other elements look.
-
-    [:lucide-arrow-right: Typography](typography.md)
 
 -   :ukceh-icon:{ .lg .middle } **Logos**
 
     ---
 
-    The header logo and favicon, and the UKCEH icons you can use in text.
+    The header logo, favicon, and using UKCEH icons in text.
 
     [:lucide-arrow-right: Logos](logos.md)
 
+-   :lucide-type:{ .lg .middle } **Typography**
+
+    ---
+
+    The brand fonts, and how various typographical elements look.
+
+    [:lucide-arrow-right: Typography](typography.md)
+
 </div>
 
+## Feedback / Questions
+
+Please open a GitHub issue on the appropriate repository: [brand-kit](https://github.com/NERC-CEH/brand-kit/issues) for general brand-related issues or [brand-demo-zensical](https://github.com/NERC-CEH/brand-demo-zensical/issues) if it concerns this demo site specifically.
+
+Alternatively, feel free to contact me (Joe Marsh Rossney) by UKCEH email/teams.

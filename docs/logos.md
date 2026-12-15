@@ -31,7 +31,7 @@ logo = "ukceh/icon"
 `custom_dir` tells Zensical to look in `overrides/` for extra files, and an SVG at `overrides/.icons/<set>/<name>.svg` becomes an icon named `<set>/<name>`.
 The site logo can also be set by this icon (as opposed to an asset path).
 
-The same icon names work anywhere Zensical takes an icon, such as a page's `icon:` in its front matter (this site's home page uses `ukceh/icon`) or a footer social link.
+The same icon names work anywhere Zensical takes an icon, such as a page's `icon:` in its front matter (this page uses `ukceh/icon`) or a footer social link.
 
 ## Icons in text
 

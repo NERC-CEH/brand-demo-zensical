@@ -38,6 +38,12 @@
   --site-heading: var(--brand-black);
   --site-code-fg: var(--brand-black);
   --site-code-bg: var(--brand-light-grey);
+  /* Admonition background tints, by group of types. danger, failure and
+     bug keep the theme's red. */
+  --site-admonition-note: var(--brand-water);     /* note, abstract, info */
+  --site-admonition-tip: var(--brand-land);       /* tip, success */
+  --site-admonition-warning: var(--brand-earth);  /* warning, question */
+  --site-admonition-example: var(--brand-air);    /* example, quote */
 }
 
 /* Dark mode */
@@ -52,6 +58,12 @@
   --site-heading: var(--brand-white);
   --site-code-fg: var(--brand-white);
   --site-code-bg: var(--brand-charcoal);
+  /* Admonition background tints, by group of types. danger, failure and
+     bug keep the theme's red. */
+  --site-admonition-note: var(--brand-water);     /* note, abstract, info */
+  --site-admonition-tip: var(--brand-land);       /* tip, success */
+  --site-admonition-warning: var(--brand-earth);  /* warning, question */
+  --site-admonition-example: var(--brand-air);    /* example, quote */
 }
 
 
@@ -151,6 +163,35 @@
 
 .md-typeset a {
   text-decoration: var(--brand-link-decoration);
+}
+
+/* --- Admonitions -------------------------------------------------------- *
+ * Each group of types gets a tint of its CHOICES colour. The tint is stronger
+ * in light mode, because the paler brand colours barely show at a light tint
+ * on white. Icons and the collapsible arrow use the text colour for every
+ * type, danger included: only water is dark enough to read on white, so
+ * brand-coloured icons would vanish. Aliases (e.g. `hint` for tip) are listed
+ * with the type they stand for. */
+[data-md-color-scheme="default"] { --site-admonition-tint: 50%; }
+[data-md-color-scheme="slate"] { --site-admonition-tint: 25%; }
+
+.md-typeset :is(.admonition, details):is(.note, .abstract, .summary, .tldr, .info, .todo) {
+  background-color: color-mix(in srgb, var(--site-admonition-note) var(--site-admonition-tint), transparent);
+}
+.md-typeset :is(.admonition, details):is(.tip, .hint, .important, .success, .check, .done) {
+  background-color: color-mix(in srgb, var(--site-admonition-tip) var(--site-admonition-tint), transparent);
+}
+.md-typeset :is(.admonition, details):is(.warning, .caution, .attention, .question, .help, .faq) {
+  background-color: color-mix(in srgb, var(--site-admonition-warning) var(--site-admonition-tint), transparent);
+}
+.md-typeset :is(.admonition, details):is(.example, .quote, .cite) {
+  background-color: color-mix(in srgb, var(--site-admonition-example) var(--site-admonition-tint), transparent);
+}
+.md-typeset :is(.admonition, details) > :is(.admonition-title, summary)::before {
+  background-color: var(--md-default-fg-color);
+}
+.md-typeset :is(.admonition, details) > :is(.admonition-title, summary)::after {
+  color: var(--md-default-fg-color);
 }
 
 /* --- Inline icons -------------------------------------------------------- *

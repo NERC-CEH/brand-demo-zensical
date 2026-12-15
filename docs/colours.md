@@ -43,7 +43,7 @@ The palette is the same in light and dark mode.
 <figure><div class="chip" style="background-color: var(--brand-white)"></div><figcaption><code>--brand-white</code><br>#FFFFFF</figcaption></figure>
 </div>
 
-`brand.css` also defines `--brand-charcoal` and `--brand-light-grey`, neutrals that are not official brand colours, which this site uses for code blocks and the dark-mode header.
+`brand.css` also defines `--brand-charcoal` and `--brand-light-grey`, neutrals that are not official brand colours, which this site uses as code block backgrounds.
 
 ## Tints
 
@@ -97,14 +97,29 @@ This file contains a CHOICES section which maps brand colours to site colours (o
 [data-md-color-scheme="default"] {
   --site-text: var(--brand-black);            /* fixed by the brand */
   --site-page: var(--brand-white);            /* fixed by the brand */
-  --site-header-bg: var(--brand-air);
-  --site-header-fg: var(--brand-black);
+  --site-header-bg: var(--brand-black);
+  --site-header-fg: var(--brand-white);
   ...
 }
 ```
 
-To make the header blue in light mode, you would replace the existing setting with
+Each choice sets the colour of these elements:
+
+| Choice | Elements |
+|---|---|
+| `--site-text`, `--site-page` | Page text and background, fixed by the brand |
+| `--site-header-bg`, `--site-header-fg` | Header background, and its title, logo, icons and search box |
+| `--site-footer-bg`, `--site-footer-fg` | Footer bar background, and its copyright text, links and social icons |
+| `--site-accent` | Links, the active navigation item, and hover highlights |
+| `--site-heading` | Headings |
+| `--site-code-fg`, `--site-code-bg` | Code text and background, both inline and in blocks, as shown in [Typography](typography.md#code) |
+| `--site-admonition-note`, `-tip`, `-warning`, `-example` | Admonition backgrounds, each for a group of types, as shown in [Typography](typography.md#admonitions); danger keeps a red background |
+
+To make the header blue in light mode, you would replace the existing settings with
 
 ```css
   --site-header-bg: var(--brand-water);
+  --site-header-fg: var(--brand-black);
 ```
+
+White text on water is too low-contrast to read comfortably, so the text changes to black as well.

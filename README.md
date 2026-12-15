@@ -1,15 +1,24 @@
-# UKCEH brand demo — Zensical
+# UKCEH Brand Demo: Zensical
 
 A demonstration of the [UKCEH brand-kit](https://github.com/NERC-CEH/brand-kit) applied to a [Zensical](https://zensical.org/) documentation site.
 
-## Usage
+Please see the [**published demo site**](https://nerc-ceh.github.io/brand-demo-zensical) for a preview and usage instructions.
 
-Requires [`just`](https://github.com/casey/just), [`uv`](https://docs.astral.sh/uv/) (for `uvx zensical`), and `curl`.
+> [!WARNING]
+> This is an alpha, and has not yet been approved by the UKCEH brand team.
+
+## Feedback / Questions
+
+Please open a GitHub issue on the appropriate repository: [brand-kit](https://github.com/NERC-CEH/brand-kit/issues) for general brand-related issues or [brand-demo-zensical](https://github.com/NERC-CEH/brand-demo-zensical/issues) if it concerns this demo site specifically.
+
+Alternatively, feel free to contact me (Joe Marsh Rossney) by UKCEH email/teams.
+
+## Developer setup
+
+This assumes you have `just`, `uv` and `curl` installed.
 
 ```sh
 just fetch     # pull the vendored brand assets from brand-kit
 just serve     # preview locally with live reload
 just build     # build the static site into ./site
 ```
-
-Run `just` with no arguments to list recipes.
