@@ -33,7 +33,7 @@ Prerequisites: [`just`](https://github.com/casey/just), [`uv`](https://docs.astr
     just build
     ```
 
-`brand.css` and the favicon are gitignored, so a fresh clone needs `just fetch` before it builds.
+`brand.css`, the favicon and the icons are gitignored, so a fresh clone needs `just fetch` before it builds.
 Run it again whenever you want brand-kit's latest version.
 
 ## For existing Zensical sites
@@ -42,7 +42,7 @@ Copy these from this repository into yours:
 
 | From this demo | What it does |
 |---|---|
-| The `fetch` recipe in `justfile` | Downloads `brand.css`, the favicon and the two icons from brand-kit. Add `docs/stylesheets/brand.css` and `docs/assets/favicon.svg` to `.gitignore`. |
+| The `fetch` recipe in `justfile` | Downloads `brand.css`, the favicon and the two icons from brand-kit. Add `docs/stylesheets/brand.css`, `docs/assets/favicon.svg` and `overrides/.icons/ukceh/` to `.gitignore`. |
 | `docs/stylesheets/extra.css` | Applies the brand colours and fonts to the theme. |
 
 Then add these settings to your `zensical.toml`:

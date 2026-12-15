@@ -1,0 +1,43 @@
+# Adapted from the docs workflow in jmarshrossney/python-package-template.
+
+name: docs
+
+on:
+  push:
+    branches: [main]
+  # Build (but don't deploy) on PRs, so broken docs fail before merge.
+  pull_request:
+    branches: [main]
+  # Deploy by hand, e.g. to pick up a brand-kit change without a new commit.
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v8.1.0
+      - uses: extractions/setup-just@v4
+      # The brand files are not committed: fetch them from brand-kit.
+      - run: just fetch
+      - run: just build
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: site
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
+        id: deployment

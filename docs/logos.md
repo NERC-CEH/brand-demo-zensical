@@ -13,7 +13,7 @@ icon: ukceh/icon
 | `logos/logo-mono.svg` | `overrides/.icons/ukceh/logo.svg` | `:ukceh-logo:` in text |
 
 The two icons in `overrides/` are single-colour: they take the colour of the text around them, so they turn white in dark mode without a second file.
-They are committed to this repository, and `just fetch` overwrites them, so a change in brand-kit shows up in `git status`.
+Like the favicon and `brand.css`, they are gitignored: `just fetch` downloads them, locally and in the docs workflow.
 
 ## Header logo and favicon
 
