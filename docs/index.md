@@ -1,174 +1,54 @@
 ---
-icon: ukceh/ukceh
-title: Home
+icon: lucide/house
 ---
 
-# Get started
+# Brand Demo: Zensical
 
-For full documentation visit [zensical.org](https://zensical.org/docs/).
+This site shows the [:ukceh-icon: UKCEH](https://www.ceh.ac.uk/) brand applied to a [:simple-zensical: Zensical](https://zensical.org/) site.
+The brand spec itself (colours, fonts and logos) is fetched from [:simple-github: nerc-ceh/brand-kit](https://github.com/NERC-CEH/brand-kit).
 
-## Commands
+!!! warning "Alpha: not yet approved"
 
-* [`zensical new`][new] - Create a new project
-* [`zensical serve`][serve] - Start local web server
-* [`zensical build`][build] - Build your site
+    Both brand-kit and this demo are early proofs of concept which have not yet been approved for use in official outputs.
 
-  [new]: https://zensical.org/docs/usage/new/
-  [serve]: https://zensical.org/docs/usage/preview/
-  [build]: https://zensical.org/docs/usage/build/
+<div class="grid cards" markdown>
 
-## Examples
+-   :lucide-rocket:{ .lg .middle } **Quick Start**
 
-### Admonitions
+    ---
 
-> Go to [documentation](https://zensical.org/docs/authoring/admonitions/)
+    How to create a new Zensical site with the UKCEH brand, or apply the brand to an existing site.
 
-!!! note
+    [:lucide-arrow-right: Quick Start](quickstart.md)
 
-    This is a **note** admonition. Use it to provide helpful information.
+-   :lucide-palette:{ .lg .middle } **Colours**
 
-!!! warning
+    ---
 
-    This is a **warning** admonition. Be careful!
+    UKCEH's colour palette, and how to assign colours to elements on the page.
 
-### Details
+    [:lucide-arrow-right: Colours](colours.md)
 
-> Go to [documentation](https://zensical.org/docs/authoring/admonitions/#collapsible-blocks)
+-   :ukceh-icon:{ .lg .middle } **Logos**
 
-??? info "Click to expand for more info"
+    ---
 
-    This content is hidden until you click to expand it.
-    Great for FAQs or long explanations.
+    The header logo, favicon, and using UKCEH icons in text.
 
-## Code Blocks
+    [:lucide-arrow-right: Logos](logos.md)
 
-> Go to [documentation](https://zensical.org/docs/authoring/code-blocks/)
+-   :lucide-type:{ .lg .middle } **Typography**
 
-``` python hl_lines="2" title="Code blocks"
-def greet(name):
-    print(f"Hello, {name}!") # (1)!
+    ---
 
-greet("Python")
-```
+    The brand fonts, and how various typographical elements look.
 
-1.  > Go to [documentation](https://zensical.org/docs/authoring/code-blocks/#code-annotations)
+    [:lucide-arrow-right: Typography](typography.md)
 
-    Code annotations allow to attach notes to lines of code.
+</div>
 
-Code can also be highlighted inline: `#!python print("Hello, Python!")`.
+## Feedback / Questions
 
-## Content tabs
+Please open a GitHub issue on the appropriate repository: [brand-kit](https://github.com/NERC-CEH/brand-kit/issues) for general brand-related issues or [brand-demo-zensical](https://github.com/NERC-CEH/brand-demo-zensical/issues) if it concerns this demo site specifically.
 
-> Go to [documentation](https://zensical.org/docs/authoring/content-tabs/)
-
-=== "Python"
-
-    ``` python
-    print("Hello from Python!")
-    ```
-
-=== "Rust"
-
-    ``` rs
-    println!("Hello from Rust!");
-    ```
-
-## Diagrams
-
-> Go to [documentation](https://zensical.org/docs/authoring/diagrams/)
-
-``` mermaid
-graph LR
-  A[Start] --> B{Error?};
-  B -->|Yes| C[Hmm...];
-  C --> D[Debug];
-  D --> B;
-  B ---->|No| E[Yay!];
-```
-
-## Footnotes
-
-> Go to [documentation](https://zensical.org/docs/authoring/footnotes/)
-
-Here's a sentence with a footnote.[^1]
-
-Hover it, to see a tooltip.
-
-[^1]: This is the footnote.
-
-
-## Formatting
-
-> Go to [documentation](https://zensical.org/docs/authoring/formatting/)
-
-- ==This was marked (highlight)==
-- ^^This was inserted (underline)^^
-- ~~This was deleted (strikethrough)~~
-- H~2~O
-- A^T^A
-- ++ctrl+alt+del++
-
-## Icons, Emojis
-
-> Go to [documentation](https://zensical.org/docs/authoring/icons-emojis/)
-
-* :sparkles: `:sparkles:`
-* :rocket: `:rocket:`
-* :tada: `:tada:`
-* :memo: `:memo:`
-* :eyes: `:eyes:`
-
-## Maths
-
-> Go to [documentation](https://zensical.org/docs/authoring/math/)
-
-$$
-\cos x=\sum_{k=0}^{\infty}\frac{(-1)^k}{(2k)!}x^{2k}
-$$
-
-!!! warning "Needs configuration"
-    Note that MathJax is included via a `script` tag on this page and is not
-    configured in the generated default configuration to avoid including it
-    in a pages that do not need it. See the documentation for details on how
-    to configure it on all your pages if they are more Maths-heavy than these
-    simple starter pages.
-
-<script id="MathJax-script" src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
-<script>
-  window.MathJax = {
-    tex: {
-      inlineMath: [["\\(", "\\)"]],
-      displayMath: [["\\[", "\\]"]],
-      processEscapes: true,
-      processEnvironments: true
-    },
-    options: {
-      ignoreHtmlClass: ".*|",
-      processHtmlClass: "arithmatex"
-    }
-  };
-
-  document$.subscribe(() => {
-    MathJax.startup.output.clearCache()
-    MathJax.typesetClear()
-    MathJax.texReset()
-    MathJax.typesetPromise()
-  })
-</script>
-
-## Task Lists
-
-> Go to [documentation](https://zensical.org/docs/authoring/lists/#using-task-lists)
-
-* [x] Install Zensical
-* [x] Configure `zensical.toml`
-* [x] Write amazing documentation
-* [ ] Deploy anywhere
-
-## Tooltips
-
-> Go to [documentation](https://zensical.org/docs/authoring/tooltips/)
-
-[Hover me][example]
-
-  [example]: https://example.com "I'm a tooltip!"
+Alternatively, feel free to contact me (Joe Marsh Rossney) by UKCEH email/teams.

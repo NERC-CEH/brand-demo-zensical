@@ -1,1 +1,5 @@
 site/
+
+# Fetched from brand-kit by `just fetch`
+docs/stylesheets/brand.css
+docs/assets/favicon.svg
