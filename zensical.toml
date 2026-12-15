@@ -12,7 +12,7 @@ use_directory_urls = false
 # The site_name is shown in the page header and the browser window title
 #
 # Read more: https://zensical.org/docs/setup/basics/#site_name
-site_name = "UKCEH brand demo - Zensical"
+site_name = "Brand Demo: Zensical"
 
 # The site_description is included in the HTML head and should contain a
 # meaningful description of the site content for use by search engines.
@@ -28,7 +28,6 @@ site_author = "UK Centre for Ecology & Hydrology"
 # The site_url is the canonical URL for your site. When building online
 # documentation you should set this.
 # Read more: https://zensical.org/docs/setup/basics/#site_url
-# NOTE: update site_url + repo_* below once this demo is moved to its own repo.
 site_url = "https://nerc-ceh.github.io/brand-demo-zensical"
 
 # Source repository — drives the header repo link (and edit/view buttons if the
@@ -51,10 +50,13 @@ Copyright &copy; 2026 UK Centre for Ecology & Hydrology
 # can be defined using TOML syntax.
 #
 # Read more: https://zensical.org/docs/setup/navigation/
-# nav = [
-#   { "Get started" = "index.md" },
-#   { "Markdown in 5min" = "markdown.md" },
-# ]
+nav = [
+  { "Home" = "index.md" },
+  { "Quick Start" = "quickstart.md" },
+  { "Colours" = "colours.md" },
+  { "Logos" = "logos.md" },
+  { "Typography" = "typography.md" },
+]
 
 # With the "extra_css" option you can add your own CSS styling to customize
 # your Zensical project according to your needs. You can add any number of
@@ -90,7 +92,7 @@ extra_css = ["stylesheets/brand.css", "stylesheets/extra.css"]
 font = false
 
 # Favicon, fetched from brand-kit into docs/assets (gitignored).
-favicon = "assets/favicon.png"
+favicon = "assets/favicon.svg"
 
 # The header logo is the custom UKCEH mark, set via [project.theme.icon] below.
 # We deliberately do NOT set `logo = "assets/..."` here: that would take
@@ -98,7 +100,7 @@ favicon = "assets/favicon.png"
 # icon is inlined as SVG (fill:currentColor) so it swaps light/dark for free.
 
 # Override dir holding the custom icon set
-# (overrides/.icons/ukceh/ukceh.svg, fetched from brand-kit by `just fetch-brand`).
+# (overrides/.icons/ukceh/icon.svg, fetched from brand-kit by `just fetch`).
 custom_dir = "overrides"
 
 # Zensical allows you to override specific blocks, partials, or whole
@@ -292,9 +294,9 @@ features = [
 # - https://github.com/zensical/ui/tree/master/dist/.icons
 # ----------------------------------------------------------------------------
 [project.theme.icon]
-# UKCEH mark, inlined from overrides/.icons/ukceh/ukceh.svg (fill:currentColor),
+# UKCEH mark, inlined from overrides/.icons/ukceh/icon.svg (fill:currentColor),
 # so it follows --md-header-fg-color and adapts to light/dark automatically.
-logo = "ukceh/ukceh"
+logo = "ukceh/logo"
 repo = "fontawesome/brands/git-alt"
 
 # ----------------------------------------------------------------------------
@@ -318,11 +320,21 @@ repo = "fontawesome/brands/git-alt"
 # ----------------------------------------------------------------------------
 [[project.theme.palette]]
 scheme = "default"
+# "custom" switches off the theme's own palette rules, which are more
+# specific than extra.css and would otherwise win (e.g. indigo links in dark
+# mode). Colours come from extra.css.
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
 scheme = "slate"
+# "custom" switches off the theme's own palette rules, which are more
+# specific than extra.css and would otherwise win (e.g. indigo links in dark
+# mode). Colours come from extra.css.
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/sun"
 toggle.name = "Switch to light mode"
 
@@ -330,7 +342,7 @@ toggle.name = "Switch to light mode"
 # The "extra" section contains miscellaneous settings.
 # ----------------------------------------------------------------------------
 [[project.extra.social]]
-icon = "ukceh/ukceh"
+icon = "ukceh/icon"
 link = "https://www.ceh.ac.uk"
 name = "UKCEH website"
 

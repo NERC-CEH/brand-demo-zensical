@@ -10,8 +10,9 @@ _:
 fetch:
     mkdir -p docs/stylesheets docs/assets overrides/.icons/ukceh
     curl -sSfL "{{brand_raw}}/brand.css"  -o docs/stylesheets/brand.css
-    curl -sSfL "{{brand_raw}}/logos/icon.png"  -o docs/assets/favicon.png
-    curl -sSfL "{{brand_raw}}/logos/icon.svg"  -o overrides/.icons/ukceh/ukceh.svg
+    curl -sSfL "{{brand_raw}}/logos/favicon.svg"  -o docs/assets/favicon.svg
+    curl -sSfL "{{brand_raw}}/logos/icon.svg"  -o overrides/.icons/ukceh/icon.svg
+    curl -sSfL "{{brand_raw}}/logos/logo-mono.svg"  -o overrides/.icons/ukceh/logo.svg
     @echo "Fetched brand assets from {{brand_repo}}@{{brand_ref}}"
 
 # Build the static site into ./site

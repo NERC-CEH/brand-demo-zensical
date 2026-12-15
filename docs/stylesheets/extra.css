@@ -1,13 +1,62 @@
 /* ===========================================================================
  * UKCEH brand bridge for Zensical / Material.
  *
- * This is the ONLY hand-written stylesheet in this repo. It maps the brand
- * tokens published in brand.css (--brand-*) onto Zensical's own theme
- * variables (--md-*). brand.css is fetched from brand-kit and never edited;
- * all Zensical-specific styling logic lives here.
+ * This is the ONLY hand-written stylesheet in this repo. brand.css (fetched
+ * from brand-kit, never edited) defines the UKCEH colours as --brand-*
+ * variables; this file decides which page element gets which colour.
+ *
+ * It has two parts:
+ *   1. CHOICES  — one block per colour scheme, naming a brand colour for each
+ *                 element. This is the part to edit.
+ *   2. PLUMBING — applies the choices to the theme. No need to edit.
+ *
+ * The CHOICES use palette colours only (--brand-water, --brand-air, …).
+ *
+ * Rules for the CHOICES, so that updating brand.css never breaks them:
+ *   - refer to colours by name, var(--brand-…), never by hex;
+ *   - never redefine a --brand-* variable here.
+ * See docs/colours.md.
  *
  * brand.css must be loaded BEFORE this file (see extra_css order in
  * zensical.toml).
+ * ======================================================================== */
+
+
+/* ===========================================================================
+ * 1. CHOICES
+ * ======================================================================== */
+
+/* Light mode */
+[data-md-color-scheme="default"] {
+  --site-text: var(--brand-black);            /* fixed by the brand */
+  --site-page: var(--brand-white);            /* fixed by the brand */
+  --site-header-bg: var(--brand-black);
+  --site-header-fg: var(--brand-white);
+  --site-footer-bg: var(--brand-black);
+  --site-footer-fg: var(--brand-white);
+  --site-accent: var(--brand-water);          /* links, active nav, hover */
+  --site-heading: var(--brand-black);
+  --site-code-fg: var(--brand-black);
+  --site-code-bg: var(--brand-light-grey);
+}
+
+/* Dark mode */
+[data-md-color-scheme="slate"] {
+  --site-text: var(--brand-white);            /* fixed by the brand */
+  --site-page: var(--brand-black);            /* fixed by the brand */
+  --site-header-bg: var(--brand-black);
+  --site-header-fg: var(--brand-white);
+  --site-footer-bg: var(--brand-black);
+  --site-footer-fg: var(--brand-white);
+  --site-accent: var(--brand-data);
+  --site-heading: var(--brand-white);
+  --site-code-fg: var(--brand-white);
+  --site-code-bg: var(--brand-charcoal);
+}
+
+
+/* ===========================================================================
+ * 2. PLUMBING
  * ======================================================================== */
 
 /* --- Fonts (scheme-independent) ------------------------------------------ */
@@ -18,63 +67,97 @@
   --md-code-font-family: var(--brand-font-monospace);
 }
 
-/* --- Colours (scheme-aware via the semantic brand tokens) ---------------- *
- * These are declared on [data-md-color-scheme] (the attribute Material sets
- * on <body>) rather than :root. That matters: brand.css overrides the
- * semantic --brand-* tokens for dark mode on [data-md-color-scheme="slate"],
- * i.e. at the body. var() resolves against the element where the declaration
- * lives, so declaring the --md-* mappings at the same level lets them pick up
- * the dark brand values automatically. A plain :root mapping would stay stuck
- * on the light values in dark mode. */
+/* --- Colours ------------------------------------------------------------- *
+ * Declared on [data-md-color-scheme] (the attribute Material sets on <body>)
+ * rather than :root, because the CHOICES above switch values for dark mode
+ * at <body>. var() resolves where the declaration lives, so a
+ * :root mapping would stay stuck on the light values. */
 [data-md-color-scheme] {
-  /* Interactive accent = brand primary (water/blue in light, data/green in
-     dark) — both legible against their respective page backgrounds. */
-  --md-primary-fg-color: var(--brand-primary);
-  --md-primary-fg-color--light: var(--brand-primary);
-  --md-primary-fg-color--dark: var(--brand-primary);
-  --md-accent-fg-color: var(--brand-primary);
+  --md-default-fg-color: var(--site-text);
+  --md-default-bg-color: var(--site-page);
 
-  /* Links */
-  --md-typeset-a-color: var(--brand-primary);
+  --md-primary-fg-color: var(--site-accent);
+  --md-primary-fg-color--light: var(--site-accent);
+  --md-primary-fg-color--dark: var(--site-accent);
+  --md-accent-fg-color: var(--site-accent);
+  --md-typeset-a-color: var(--site-accent);
 
-  /* Code blocks / inline code */
-  --md-code-fg-color: var(--brand-code-color);
-  --md-code-bg-color: var(--brand-code-background);
+  --md-code-fg-color: var(--site-code-fg);
+  --md-code-bg-color: var(--site-code-bg);
 
-  /* Header + footer foreground follow the page text colour (black/white). */
-  --md-header-fg-color: var(--brand-foreground);
-  --md-footer-fg-color: var(--brand-foreground);
-  --md-footer-fg-color--light: var(--brand-foreground);
+  --md-header-fg-color: var(--site-header-fg);
+  --md-header-bg-color: var(--site-header-bg);
+  --md-footer-fg-color: var(--site-footer-fg);
+  --md-footer-fg-color--light: var(--site-footer-fg);
+  --md-footer-bg-color: var(--site-footer-bg);
 }
 
-/* Header/footer *background* uses a palette colour that differs by scheme and
- * has no single semantic token (pale air-green in light, charcoal in dark),
- * so set it per-scheme explicitly rather than via a --brand-* role. */
-[data-md-color-scheme="default"] {
-  --md-header-bg-color: var(--brand-air);
-  --md-footer-bg-color: var(--brand-air);
-}
-[data-md-color-scheme="slate"] {
-  --md-header-bg-color: var(--brand-charcoal);
-  --md-footer-bg-color: var(--brand-charcoal);
-}
-
-/* Material defaults the header background to the primary colour; override it
- * to the branded chrome colour above. The header logo is an inlined custom
- * icon (see zensical.toml [project.theme.icon]) using fill:currentColor, so
- * it follows --md-header-fg-color and swaps light/dark for free — no JS, no
- * second logo file. (An <img> logo would instead need `filter: invert(1)`
- * under [data-md-color-scheme="slate"].) */
+/* The header logo is an inlined custom icon (see zensical.toml
+ * [project.theme.icon]) using fill:currentColor, so it follows the header
+ * text colour in both schemes. */
 .md-header {
-  background-color: var(--md-header-bg-color);
-  color: var(--md-header-fg-color);
+  background-color: var(--site-header-bg);
+  color: var(--site-header-fg);
 }
 .md-header__title {
-  color: var(--md-header-fg-color);
+  color: var(--site-header-fg);
 }
 
-/* Footer meta bar (copyright/social) — match the branded chrome. */
+/* The search button in the header takes the page's colours, not the
+ * header's, so on a dark header its text and icon vanish. Tint it from the
+ * header colours instead, as the theme does from the page colours. */
+.md-search__button {
+  color: var(--site-header-fg);
+  background-color: color-mix(in srgb, var(--site-header-fg) 10%, transparent);
+}
+.md-search__button:focus,
+.md-search__button:hover {
+  color: var(--site-header-fg);
+  background-color: color-mix(in srgb, var(--site-header-fg) 20%, transparent);
+}
+.md-search__button::before {
+  background-color: var(--site-header-fg);
+}
+.md-search__button::after {
+  background-color: color-mix(in srgb, var(--site-header-bg) 70%, transparent);
+}
+
+/* Footer meta bar (copyright/social). Its text and links take the page's
+ * colours, so on a dark footer they vanish. Redefine the theme's page colours
+ * within the bar, with the theme's own transparency steps, so everything in
+ * it follows the footer colours. */
 .md-footer-meta {
-  background-color: var(--md-footer-bg-color);
-  color: var(--md-footer-fg-color);
+  --md-default-fg-color: var(--site-footer-fg);
+  --md-default-fg-color--light: color-mix(in srgb, var(--site-footer-fg) 55%, transparent);
+  --md-default-fg-color--lighter: color-mix(in srgb, var(--site-footer-fg) 32%, transparent);
+  --md-default-fg-color--lightest: color-mix(in srgb, var(--site-footer-fg) 5%, transparent);
+  --md-default-bg-color: var(--site-footer-bg);
+  --md-default-bg-color--light: color-mix(in srgb, var(--site-footer-bg) 70%, transparent);
+  --md-default-bg-color--lighter: color-mix(in srgb, var(--site-footer-bg) 30%, transparent);
+  --md-default-bg-color--lightest: color-mix(in srgb, var(--site-footer-bg) 12%, transparent);
+  background-color: var(--site-footer-bg);
+  color: var(--site-footer-fg);
+}
+
+/* --- Typography ---------------------------------------------------------- */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  color: var(--site-heading);
+}
+
+.md-typeset a {
+  text-decoration: var(--brand-link-decoration);
+}
+
+/* --- Inline icons -------------------------------------------------------- *
+ * The theme gives every inline icon (`:set-name:`) a square box, which shrinks
+ * the wide `:ukceh-logo:` wordmark to a speck. Size by height instead so the
+ * SVG keeps its aspect ratio; square icons are unaffected. */
+.md-typeset .twemoji svg {
+  width: auto;
+  height: var(--md-icon-size);
 }
