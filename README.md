@@ -22,3 +22,10 @@ just fetch     # pull the vendored brand assets from brand-kit
 just serve     # preview locally with live reload
 just build     # build the static site into ./site
 ```
+
+## Licence
+
+The code and documentation in this repository are released under the [MIT licence](LICENSE).
+
+However, **this does not cover the UKCEH logos**.
+See brand-kit's [`logos/NOTICE.md`](https://github.com/NERC-CEH/brand-kit/blob/main/logos/NOTICE.md).
